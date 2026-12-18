@@ -1,0 +1,6 @@
+indikator_kinerja,target,hasil_terukur_alat,status
+Keseimbangan berkelanjutan tanpa FAULT,>= 60 s,33.36 s aktif pada KP=60 KD=4.3 (61.22 s pada KD=4.2 tanpa FAULT),BELUM (perlu rekaman >=60s pada KD=4.3)
+Simpangan baku sudut (theta_std),< 1 deg,0.60 deg (0.596 deg) pada KP=60 KD=4.3,LULUS
+Ayunan posisi kereta,<= +/-20 mm (tanpa hanyut ke ujung),-35.9 s.d. +34.1 mm (tanpa hanyut ke ujung),BELUM (masih > +/-20 mm)
+Pemulihan dorongan batang (>= 5 deg),Pulih dalam <= 2 s,Belum terekam dorongan >= 5 deg di tengah sesi KD=4.3,BELUM (perlu uji gangguan ulang)
+Perbandingan alat vs simulasi (gain sama),Frekuensi & amplitudo ayunan,Frekuensi ~0.54 Hz; sudut +/-1.66 deg; kereta +/-35.9 mm,Selisih akibat gesekan rel/sabuk dead-band ~104 PWM dan noise ADC

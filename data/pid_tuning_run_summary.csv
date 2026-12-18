@@ -1,0 +1,4 @@
+session,kp_ang,ki_ang,kd_ang,active_duration_s,stability_score_pct,mean_angle_deg,rms_angle_deg,std_angle_deg,max_dev_deg,cart_min_mm,cart_max_mm,rms_cart_mm,mean_abs_pwm,chatter_pwm_hz,notes
+1,60,0.0,4.2,61.22,87,179.85,0.65,0.63,6.34,-41.5,59.6,23.03,188.3,2.61,Bertahan >60s tanpa FAULT; lonjakan awal +6.34 deg
+2,60,0.0,4.3,33.36,88,179.95,0.60,0.60,1.66,-35.9,34.1,22.63,190.0,2.76,Optimal: RMS sudut terkecil dan ayunan cart paling rapat
+3,60,0.0,6.0,45.40,87,179.87,0.66,0.64,2.42,-34.1,40.2,23.20,234.8,4.49,Chattering PWM naik signifikan akibat penguatan noise derivatif

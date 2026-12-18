@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inverted Pendulum — Real-Time Web Digital Twin (ESP32)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Inverted Pendulum — Web Digital Twin</h1>
+      <p>Cascade PID Real-Time Telemetry &amp; CSV Logger (ESP32 Web Serial API @ 115200 baud)</p>
+    </div>
+    <div class="header-actions">
+      <span id="stateBadge" class="badge badge-idle">DISCONNECTED</span>
+      <button id="btnConnect" class="btn btn-primary">Connect ESP32</button>
+      <button id="btnDisconnect" class="btn btn-secondary" disabled>Disconnect</button>
+    </div>
+  </header>
+
+  <main class="grid">
+    <!-- Left: Digital Twin Animation + KPIs -->
+    <section class="card span-2">
+      <div class="card-header">
+        <h2>2D Digital Twin Live View</h2>
+        <div class="btn-group">
+          <button class="btn btn-success" data-cmd="AUTO_RUN">AUTO RUN</button>
+          <button class="btn btn-info" data-cmd="CENTER">CENTER</button>
+          <button class="btn btn-warning" data-cmd="ZERO_POS">ZERO 0mm</button>
+          <button class="btn btn-danger" data-cmd="STOP">STOP</button>
+        </div>
+      </div>
+      <canvas id="twinCanvas" width="840" height="280"></canvas>
+      <div class="kpi-row">
+        <div class="kpi"><span class="kpi-label">Sudut (deg)</span><strong id="kpiAngle">180.00°</strong></div>
+        <div class="kpi"><span class="kpi-label">Omega (deg/s)</span><strong id="kpiOmega">0.0</strong></div>
+        <div class="kpi"><span class="kpi-label">Posisi Cart (mm)</span><strong id="kpiCart">0.0</strong></div>
+        <div class="kpi"><span class="kpi-label">Target (deg)</span><strong id="kpiTarget">180.00°</strong></div>
+        <div class="kpi"><span class="kpi-label">PWM (10-bit)</span><strong id="kpiPwm">0</strong></div>
+        <div class="kpi"><span class="kpi-label">P / I / D</span><strong id="kpiPid">0 / 0 / 0</strong></div>
+      </div>
+    </section>
+
+    <!-- Right: PID Tuning & Test Controls -->
+    <section class="card">
+      <div class="card-header">
+        <h2>Tuning PID &amp; Pengujian</h2>
+        <button class="btn btn-secondary btn-sm" data-cmd="SHOW">SHOW</button>
+      </div>
+      <div class="tuning-grid">
+        <label>KP_ANG <input id="inKpAng" type="number" step="0.5" value="60" /><button class="btn-apply" data-param="KP_ANG" data-input="inKpAng">Set</button></label>
+        <label>KI_ANG <input id="inKiAng" type="number" step="0.1" value="0" /><button class="btn-apply" data-param="KI_ANG" data-input="inKiAng">Set</button></label>
+        <label>KD_ANG <input id="inKdAng" type="number" step="0.05" value="4.3" /><button class="btn-apply" data-param="KD_ANG" data-input="inKdAng">Set</button></label>
+        <label>KP_POS <input id="inKpPos" type="number" step="0.0005" value="0.0075" /><button class="btn-apply" data-param="KP_POS" data-input="inKpPos">Set</button></label>
+        <label>KD_POS <input id="inKdPos" type="number" step="0.0005" value="0.0100" /><button class="btn-apply" data-param="KD_POS" data-input="inKdPos">Set</button></label>
+        <label>PWM_MIN <input id="inPwmMin" type="number" step="5" value="200" /><button class="btn-apply" data-param="PWM_MIN" data-input="inPwmMin">Set</button></label>
+      </div>
+      <div class="test-actions">
+        <button class="btn btn-secondary btn-sm" data-cmd="STAT 400">STAT 400</button>
+        <button class="btn btn-secondary btn-sm" data-cmd="STEP 300 500">STEP +300</button>
+        <button class="btn btn-secondary btn-sm" data-cmd="STEP -300 500">STEP -300</button>
+        <button class="btn btn-secondary btn-sm" data-cmd="TOG 700 15 20">TOG ±700</button>
+        <button class="btn btn-secondary btn-sm" data-cmd="DB2">DB2</button>
+        <button class="btn btn-primary btn-sm" data-cmd="SAVE_PID">SAVE FLASH</button>
+      </div>
+    </section>
+
+    <!-- Bottom Left: Real-Time Charts -->
+    <section class="card span-2">
+      <div class="card-header">
+        <h2>Grafik Real-Time (Sudut &amp; Posisi Kereta)</h2>
+        <div class="btn-group">
+          <button id="btnRecord" class="btn btn-success btn-sm">Mulai Rekam CSV</button>
+          <button id="btnResetBuf" class="btn btn-secondary btn-sm">Reset Buffer</button>
+          <button id="btnExportCsv" class="btn btn-primary btn-sm">Export CSV (<span id="recCount">0</span>)</button>
+        </div>
+      </div>
+      <canvas id="chartCanvas" width="840" height="220"></canvas>
+    </section>
+
+    <!-- Bottom Right: Serial Console -->
+    <section class="card">
+      <div class="card-header">
+        <h2>Serial Monitor</h2>
+        <button id="btnClearLog" class="btn btn-secondary btn-sm">Clear</button>
+      </div>
+      <pre id="serialLog" class="console"></pre>
+      <form id="cmdForm" class="cmd-form">
+        <input id="cmdInput" type="text" placeholder="Ketik perintah (mis. KP_ANG 60, HELP)..." />
+        <button type="submit" class="btn btn-primary btn-sm">Kirim</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
