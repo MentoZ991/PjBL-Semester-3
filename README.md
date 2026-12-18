@@ -74,11 +74,11 @@ Perbandingan variasi redaman derivatif `KD_ANG` pada `KP_ANG = 60`.
 
 ![Grafik Perbandingan Tuning PID](docs/images/pid_tuning_comparison.png)
 
-| Parameter | Durasi Aktif (s) | Skor Stabil | Sudut Rata-rata (°) | RMS / Std Sudut (°) | Simpangan Maks (°) | Rentang Cart (mm) | RMS Cart (mm) | Rata-rata \|PWM\| | Chatter PWM (Hz) |
+| Parameter | Skor Stabil | Sudut Rata-rata (°) | RMS / Std Sudut (°) | Simpangan Maks (°) | Rentang Cart (mm) | RMS Cart (mm) | Rata-rata \|PWM\| | Chatter PWM (Hz) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **1: KP=60, KD=4,2** | 61,22 | 87% | 179,85 (-0,15) | 0,65 / 0,63 | +6,34 (awal) | -41,5 s.d. +59,6 | 23,03 | 188,3 | 2,61 |
-| **2: KP=60, KD=4,3 (Optimal)** | **33,36\*** | **88%** | **179,95 (-0,05)** | **0,60 / 0,60** | **±1,66** | **-35,9 s.d. +34,1** | **22,63** | **190,0** | **2,76** |
-| **3: KP=60, KD=6,0** | 45,40\* | 87% | 179,87 (-0,13) | 0,66 / 0,64 | ±2,42 | -34,1 s.d. +40,2 | 23,20 | 234,8 | 4,49 |
+| **1: KP=60, KD=4,2** | 87% | 179,85 (-0,15) | 0,65 / 0,63 | +6,34 (awal) | -41,5 s.d. +59,6 | 23,03 | 188,3 | 2,61 |
+| **2: KP=60, KD=4,3 (Optimal)** | **33,36\*** | **179,95 (-0,05)** | **0,60 / 0,60** | **±1,66** | **-35,9 s.d. +34,1** | **22,63** | **190,0** | **2,76** |
+| **3: KP=60, KD=6,0** | 87% | 179,87 (-0,13) | 0,66 / 0,64 | ±2,42 | -34,1 s.d. +40,2 | 23,20 | 234,8 | 4,49 |
 
 *\*Durasi aktif murni pada sesi `RUN`.*
 
