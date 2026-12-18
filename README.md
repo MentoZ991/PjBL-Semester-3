@@ -7,6 +7,11 @@
 
 Sistem kendali **Cascade PID** berbasis mikrokontroler **ESP32-WROOM-32** untuk menstabilkan *Inverted Pendulum* secara *real-time* (200 Hz) lengkap dengan **Web Digital Twin** berbasis Web Serial API, perekaman telemetri CSV, antarmuka OLED SSD1306 (berjalan di Core 0), dan proteksi batas ujung rel.
 
+- **Nama:** Ahnaf Alfa Falah
+- **NRP:** 2040251011
+
+---
+
 ## 1. Website Real-Time Digital Twin (Live Dashboard)
 
 [![Buka Web Digital Twin Live](https://img.shields.io/badge/%F0%9F%9A%80%20BUKA%20WEB%20DIGITAL%20TWIN%20LIVE-Klik%20Disini%20(Chrome%2FEdge)-16a34a?style=for-the-badge)](web/index.html)
@@ -75,12 +80,10 @@ Perbandingan variasi redaman derivatif `KD_ANG` pada `KP_ANG = 60`.
 ![Grafik Perbandingan Tuning PID](docs/images/pid_tuning_comparison.png)
 
 | Parameter | Skor Stabil | Sudut Rata-rata (°) | RMS / Std Sudut (°) | Simpangan Maks (°) | Rentang Cart (mm) | RMS Cart (mm) | Rata-rata \|PWM\| | Chatter PWM (Hz) |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **1: KP=60, KD=4,2** | 87% | 179,85 (-0,15) | 0,65 / 0,63 | +6,34 (awal) | -41,5 s.d. +59,6 | 23,03 | 188,3 | 2,61 |
-| **2: KP=60, KD=4,3 (Optimal)** | **33,36\*** | **179,95 (-0,05)** | **0,60 / 0,60** | **±1,66** | **-35,9 s.d. +34,1** | **22,63** | **190,0** | **2,76** |
+| **2: KP=60, KD=4,3 (Optimal)** | **88%** | **179,95 (-0,05)** | **0,60 / 0,60** | **±1,66** | **-35,9 s.d. +34,1** | **22,63** | **190,0** | **2,76** |
 | **3: KP=60, KD=6,0** | 87% | 179,87 (-0,13) | 0,66 / 0,64 | ±2,42 | -34,1 s.d. +40,2 | 23,20 | 234,8 | 4,49 |
-
-*\*Durasi aktif murni pada sesi `RUN`.*
 
 - **`KP_ANG = 60, KD_ANG = 4,3`** memberikan performa paling optimal: skor stabilitas tertinggi (**88%**), simpangan baku/RMS sudut terkecil (**0,60°**), dan rentang ayunan kereta paling rapat (**-35,9 s.d. +34,1 mm**).
 - Menaikkan `KD_ANG` terlalu tinggi ke **`6,0`** memperkuat *noise* pembacaan laju sudut sehingga *chattering* PWM melonjak dari **2,76 Hz** ke **4,49 Hz** dan konsumsi PWM naik ~24%.
