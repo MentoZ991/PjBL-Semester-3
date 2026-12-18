@@ -7,9 +7,6 @@
 
 Sistem kendali **Cascade PID** berbasis mikrokontroler **ESP32-WROOM-32** untuk menstabilkan *Inverted Pendulum* secara *real-time* (200 Hz) lengkap dengan **Web Digital Twin** berbasis Web Serial API, perekaman telemetri CSV, antarmuka OLED SSD1306 (berjalan di Core 0), dan proteksi batas ujung rel.
 
-- **Nama:** Ahnaf Alfa Falah
-- **NRP:** 2040251011
-
 ---
 
 ## 1. Website Real-Time Digital Twin (Live Dashboard)
